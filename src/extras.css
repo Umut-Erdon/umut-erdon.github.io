@@ -1,0 +1,260 @@
+/* extras.css — animations.css'ten SONRA import edilir.
+   Yeni bölümlerin stilleri. Koyu tema varsayılır. */
+
+/* ---------- Proje görselleri ---------- */
+.project-shot {
+  display: block;
+  width: 100%;
+  padding: 0;
+  cursor: zoom-in;
+  font: inherit;
+  color: inherit;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  max-width: 520px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+.project-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  transition: scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.project:hover .project-shot img { scale: 1.04; }
+.project-shot--empty {
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  opacity: 0.6;
+  background:
+    radial-gradient(60% 80% at 30% 20%, rgba(120, 140, 255, 0.14), transparent 70%),
+    rgba(255, 255, 255, 0.03);
+}
+
+/* ---------- Fotoğraf (yuvarlak avatar) ---------- */
+.about-photo {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  margin: 0 0 32px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.04);
+}
+
+/* ---------- Şu an üzerinde çalıştıklarım ---------- */
+.learning-block { margin-top: 56px; }
+.learning-list {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.learning-item {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) 2fr;
+  gap: 20px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.learning-item strong { font-weight: 600; }
+.learning-item span { opacity: 0.7; }
+
+/* ---------- Sertifika ---------- */
+.cert-block { margin-top: 64px; }
+.cert-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding: 22px 24px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.02);
+}
+.cert-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.cert-card p { margin: 0 0 2px; opacity: 0.7; }
+
+@media (max-width: 720px) {
+  .learning-item { grid-template-columns: 1fr; gap: 4px; }
+  .about-photo { max-width: 280px; }
+}
+
+/* ---------- Görsel büyütme (lightbox) ---------- */
+@keyframes fx-lb-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fx-lb-pop { from { opacity: 0; scale: 0.96; } to { opacity: 1; scale: 1; } }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(5, 6, 8, 0.86);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: fx-lb-in 0.25s ease both;
+}
+.lightbox-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(1100px, 100%);
+  max-height: 100%;
+  color: #fff;
+}
+.lightbox-inner img {
+  display: block;
+  width: 100%;
+  max-height: calc(100vh - 140px);
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0b0c0f;
+  animation: fx-lb-pop 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.lightbox-bar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  cursor: pointer;
+  z-index: 1;
+}
+
+/* ---------- Kuzgun logosu ---------- */
+.raven {
+  display: inline-block;
+  height: 1.9em;
+  width: auto;
+  margin-right: 8px;
+  vertical-align: -0.5em;
+  transition: scale 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.brand:hover .raven { scale: 1.08; }
+
+/* ---------- Üst menü yazıları ---------- */
+.topbar .nav a {
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+@media (min-width: 900px) {
+  .topbar .nav { gap: clamp(22px, 2.6vw, 38px); }
+}
+
+/* ---------- Sosyal medya ikonları ---------- */
+.hero-content > :nth-child(7) { animation-delay: 0.84s; }
+.social-links { display: flex; gap: 10px; }
+.social-links a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: inherit;
+  opacity: 0.8;
+  transition: opacity 0.25s ease, translate 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+.social-links a:hover {
+  opacity: 1;
+  translate: 0 -3px;
+  border-color: rgba(255, 255, 255, 0.5);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+.social-links svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.social-links--row { margin-top: 28px; }
+.social-links--rail { display: none; }
+@media (min-width: 1280px) {
+  .social-links--rail {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 24px;
+    bottom: 32px;
+    z-index: 50;
+  }
+  .social-links--rail::after {
+    content: '';
+    width: 1px;
+    height: 64px;
+    margin: 8px auto 0;
+    background: linear-gradient(rgba(255, 255, 255, 0.35), transparent);
+  }
+}
+
+/* ---------- Proje: neden / katkım ---------- */
+.project-facts {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 20px;
+  padding: 0;
+}
+.project-facts > div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+  align-items: baseline;
+}
+.project-facts dt { font-size: 0.82rem; opacity: 0.55; }
+.project-facts dd { margin: 0; opacity: 0.88; }
+@media (max-width: 640px) {
+  .project-facts > div { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* ---------- Scroll cue / sosyal ikon çakışma düzeltmesi ---------- */
+.hero {
+  height: auto;
+  min-height: calc(100vh - 82px);
+  max-height: none;
+  padding-bottom: 120px; /* scroll yazısına ayrılan alan */
+}
+
+.hero .scroll-cue { bottom: 36px; }
+
+@media (max-width: 700px) {
+  .hero { padding-bottom: 130px; }
+  .hero .scroll-cue { bottom: 28px; }
+}
