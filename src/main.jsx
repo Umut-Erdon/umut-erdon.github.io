@@ -141,7 +141,7 @@ const projects = [
     roleEn: 'Built the backend with ASP.NET Core Web API, Entity Framework Core and SQL Server, and the interface with React.',
     stack: ['.NET 8', 'ASP.NET Core Web API', 'EF Core', 'SQL Server', 'React'],
     url: 'https://github.com/Umut-Erdon/DevFlow_MVP',
-    img: '/proje-devflow.png',
+    img: '/proje-devflow.webp',
     label: 'GitHub repository'
   },
   {
@@ -156,7 +156,7 @@ const projects = [
     roleEn: 'Built the question flow, result screen and Turkish/English support with React and Vite, and deployed it on Vercel.',
     stack: ['React', 'Vite', 'JavaScript', 'CSS'],
     url: 'https://youframe-one.vercel.app',
-    img: '/proje-youframe.png',
+    img: '/proje-youframe.webp',
     label: 'Live website'
   },
   {
@@ -171,7 +171,7 @@ const projects = [
     roleEn: 'Built zone-based object detection, database integration and the desktop management interface.',
     stack: ['Python', 'YOLOv8', 'OpenCV', 'PySide6', 'MS SQL'],
     url: 'https://github.com/Umut-Erdon/Restaurant-occupancy-yolo',
-    img: '/image.png',
+    img: '/image.webp',
     label: 'GitHub repository'
   },
   {
@@ -186,7 +186,7 @@ const projects = [
     roleEn: 'Built role-based authorization, dynamic survey management, data isolation and reporting modules.',
     stack: ['Python', 'Flask', 'MySQL', 'SQLAlchemy'],
     url: 'https://github.com/Umut-Erdon',
-    img: '/proje-nabiz.png',
+    img: '/proje-nabiz.webp',
     label: 'GitHub profile'
   },
   {
@@ -201,7 +201,7 @@ const projects = [
     roleEn: 'Built screen time and sleep logging, weekly charts, reports and a light/dark themed interface.',
     stack: ['Python', 'Desktop app'],
     url: 'https://github.com/Umut-Erdon/LifeTrack',
-    img: '/proje-lifetrack.png',
+    img: '/proje-lifetrack.webp',
     label: 'GitHub repository'
   },
   {
@@ -294,7 +294,7 @@ const learning = [
 ];
 
 function App() {
-  const [lang, setLang] = useState('tr');
+  const [lang, setLang] = useState(() => { try { return localStorage.getItem('lang') === 'en' ? 'en' : 'tr'; } catch { return 'tr'; } });
   const [menu, setMenu] = useState(false);
 
 
@@ -312,6 +312,24 @@ function App() {
   }, [zoom]);
 
   const t = content[lang];
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    try { localStorage.setItem('lang', lang); } catch {}
+  }, [lang]);
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 600);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    const io = new IntersectionObserver(list => list.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); }
+    }));
+    document.querySelectorAll('.section, .contact-section').forEach(el => {
+      if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('wait'); io.observe(el); }
+    });
+    return () => { window.removeEventListener('scroll', onScroll); io.disconnect(); };
+  }, []);
   const navIds = ['about', 'skills', 'projects', 'experience', 'contact'];
 
   const tr = lang === 'tr';
@@ -377,9 +395,13 @@ function App() {
           </div>
           <figure className="portrait">
             <img src="/portre-avatar.jpg" alt="Umut Erdön" />
-            <figcaption>{t.available}</figcaption>
           </figure>
         </section>
+
+        <a className="status" href="#experience">
+          <span></span>
+          {t.available}
+        </a>
 
         <section className="section about-section" id="about">
           <div className="section-label">{t.aboutLabel}</div>
@@ -453,6 +475,9 @@ function App() {
 
                   <p>{lang === 'tr' ? p.descTr : p.descEn}</p>
 
+                  <button type="button" className="more" onClick={() => setZoom(p)}>
+                    {lang === 'tr' ? 'Detaylar' : 'Details'}
+                  </button>
                   <div className="tag-list">
                     {p.stack.map(x => (
                       <span key={x}>{x}</span>
@@ -575,22 +600,29 @@ function App() {
         <a href="#home" className="back-top">BACK TO TOP ↑</a>
       </footer>
 
-    {zoom && (
+      {zoom && (
         <div className="lightbox" role="dialog" aria-modal="true" aria-label={zoom.name} onClick={() => setZoom(null)}>
           <div className="lightbox-inner" onClick={e => e.stopPropagation()}>
-            <button className="lightbox-close" onClick={() => setZoom(null)} aria-label="Close">
-              <X size={20} />
-            </button>
-            <img src={zoom.img} alt={zoom.name} />
-            <div className="lightbox-bar">
-              <span>{zoom.name}</span>
-              <a href={zoom.url} target="_blank" rel="noreferrer">
-                {t.viewProject}
-                <ExternalLink size={16} />
-              </a>
-            </div>
+            <button className="lightbox-close" autoFocus onClick={() => setZoom(null)} aria-label="Close"><X size={18} /></button>
+            {zoom.img && <img src={zoom.img} alt={zoom.name} />}
+            <h3>{zoom.name}</h3>
+            <p>{lang === 'tr' ? zoom.descTr : zoom.descEn}</p>
+            {zoom.roleTr && (
+              <>
+                <span className="mini-label">{t.whyLabel}</span>
+                <p>{lang === 'tr' ? zoom.whyTr : zoom.whyEn}</p>
+                <span className="mini-label">{t.contribLabel}</span>
+                <p>{lang === 'tr' ? zoom.roleTr : zoom.roleEn}</p>
+              </>
+            )}
+            <div className="tag-list">{zoom.stack.map(x => <span key={x}>{x}</span>)}</div>
+            {zoom.url && <a className="project-link" href={zoom.url} target="_blank" rel="noreferrer">{t.viewProject}<ExternalLink size={16} /></a>}
           </div>
         </div>
+      )}
+
+      {showTop && (
+        <button type="button" className="to-top" aria-label={lang === 'tr' ? 'Yukarı dön' : 'Back to top'} onClick={() => window.scrollTo({ top: 0 })}>↑</button>
       )}
 
     </div>
