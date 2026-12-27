@@ -279,3 +279,32 @@ h1 em { color: #e2c995; }
 .button-light:hover { background: #e2c995; }
 ::selection { background: #c6a56b; color: #0b0b0d; }
 .raven { filter: grayscale(1) sepia(1) saturate(1.4); }
+
+/* Geniş renk alanları: fildişi Hakkımda, gold İletişim */
+.topbar { border-bottom-color: #c6a56b55; }
+.nav a:hover, .nav-cta:hover { color: #e2c995; }
+.hero { background: radial-gradient(circle at 78% 45%, #c6a56b26, transparent 48%); }
+.ring-one, .ring-two, .orbit-core { border-color: #c6a56b66; }
+.orbit-core { color: #e2c995; }
+.section-label { color: #c6a56b; }
+
+.section.about-section { background: #f3f0e9; color: #0b0b0d; border-color: #c6a56b; }
+.about-section .section-label, .about-section .mini-label { color: #7a5f28; }
+.about-section .about-copy p { color: #3d3a35; }
+.about-section .focus-list span { border-color: #c6a56b; color: #171719; }
+.about-section .accent-line { background: #9c7c3c; }
+.about-section .about-photo { border: 1px solid #c6a56b; outline: 6px solid #e2c99566; }
+
+.section.skills-section, .section.experience-section { background: #171719; }
+.section.skills-section h2, .section.experience-section > h2, .section.projects-section h2 { color: #e2c995; }
+.skill-grid, .skill-card, .project-list, .project, .language-row { border-color: #c6a56b40; }
+.skill-card:hover { background: #c6a56b14; }
+.timeline { border-left-color: #c6a56b80; }
+.tag-list span { border-color: #c6a56b55; color: #d9d3c5; }
+
+.contact-section { background: #c6a56b; color: #0b0b0d; border-color: #e2c995; }
+.contact-section .section-label, .contact-section p, .contact-section h2,
+.contact-section .contact-mail, .contact-section .contact-bottom, .contact-section .socials a { color: #0b0b0d; }
+.contact-section .contact-mail, .contact-section .contact-bottom { border-color: #0b0b0d66; }
+
+.social-links--rail { background: #0b0b0d; border-radius: 30px; padding: 10px 6px; color: #e2c995; }
