@@ -206,6 +206,7 @@ const projects = [
   },
   {
     no: '06', name: 'Çalışanın Nabzı', type: 'Employee feedback analysis',
+    img: '/proje-calisanin-nabzi.webp',
     descTr: 'Yaklaşık 6.000 otel çalışanının yanıtına dayanan, SMS doğrulamalı geri bildirim ve analiz sistemi.',
     descEn: 'An employee feedback and analysis system based on about 6,000 hotel employee responses, with SMS authentication.',
     stack: []
@@ -394,7 +395,19 @@ function App() {
               <a className="button" href="/cv-tr.pdf" download="Umut-Erdon-CV.pdf">{t.downloadCv}<Download size={16} /></a>
             </div>
           </div>
-          <div className="orbit" aria-hidden="true">
+          <div
+            className="orbit"
+            aria-hidden="true"
+            onPointerMove={e => {
+              const r = e.currentTarget.getBoundingClientRect();
+              e.currentTarget.style.setProperty('--x', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+              e.currentTarget.style.setProperty('--y', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+            }}
+            onPointerLeave={e => {
+              e.currentTarget.style.setProperty('--x', 0);
+              e.currentTarget.style.setProperty('--y', 0);
+            }}
+          >
             <i className="ring r1"></i>
             <i className="ring r2"></i>
             <div className="flight"><Plane size={24} /></div>
