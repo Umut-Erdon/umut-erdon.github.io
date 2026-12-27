@@ -258,3 +258,15 @@
   .hero { padding-bottom: 130px; }
   .hero .scroll-cue { bottom: 28px; }
 }
+/* Güncel iş ve uçuş detayı */
+a.eyebrow:hover { border-color: #666; color: #fff; }
+.timeline-item.timeline-item--current { max-width: 760px; margin-bottom: 45px; padding: 24px 26px; border: 1px solid #332527; border-radius: 12px; background: linear-gradient(135deg, #a64b5014, transparent 60%); }
+.timeline-item--current .timeline-dot { top: 28px; }
+.job-head { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
+.job-head h3 { margin: 0 0 4px; }
+.job-logo { width: 76px; flex: none; padding: 4px; background: #fff; border-radius: 10px; }
+.timeline-item .tag-list { margin-top: 16px; }
+.orbit-flight { position: absolute; inset: 0; pointer-events: none; animation: flight 30s linear infinite; }
+.orbit-flight svg { position: absolute; top: -11px; left: calc(50% - 11px); color: #c9787c; transform: rotate(45deg); }
+@keyframes flight { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .orbit-flight { animation: none; } }

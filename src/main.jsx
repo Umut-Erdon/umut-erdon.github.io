@@ -9,7 +9,8 @@ import {
   Menu,
   X,
   ExternalLink,
-  Download
+  Download,
+  Plane
 } from 'lucide-react';
 import './style.css';
 import './animations.css';
@@ -19,7 +20,7 @@ import useSiteEffects from './useSiteEffects';
 const content = {
   tr: {
     nav: ['Hakkımda', 'Yetkinlikler', 'Projeler', 'Deneyim', 'İletişim'],
-    available: 'Yeni fırsatlara açık',
+    available: 'Akay Tour’da Air Ticketing Agent olarak çalışıyorum',
     role: 'Yazılım Geliştirici',
     intro: 'Fikirleri çalışan dijital ürünlere dönüştürüyorum.',
     desc: 'Backend geliştirme, veritabanı yönetimi ve yapay zekâ destekli çözümler üzerine çalışan Bilgisayar Programcısı. Öğrenmeyi, üretmeyi ve gerçek problemlere teknolojiyle çözüm geliştirmeyi seviyorum.',
@@ -51,7 +52,7 @@ const content = {
     educationText: 'Yazılım geliştirme, veritabanı yönetimi ve uygulama geliştirme temelleri üzerine eğitim.',
     contactLabel: '05 / İLETİŞİM',
     contactTitle: 'Birlikte bir şeyler geliştirelim.',
-    contactText: 'Yeni iş fırsatları, projeler veya teknoloji üzerine fikir alışverişi için benimle iletişime geçebilirsin.',
+    contactText: 'Projeler, iş birlikleri veya teknoloji üzerine fikir alışverişi için benimle iletişime geçebilirsin.',
     email: 'E-posta gönder',
     footer: 'Fikirleri ürüne dönüştürmeye devam.',
     viewProject: 'Projeyi incele',
@@ -60,7 +61,7 @@ const content = {
     languages: 'Diller',
     turkish: 'Türkçe — Ana dil',
     english: 'İngilizce — A2 (geliştiriyorum)',
-    location: 'Antalya, Türkiye · Açık: Uzaktan / Hibrit / Yerinde',
+    location: 'Antalya, Türkiye',
     downloadCv: 'CV’mi indir',
     whyLabel: 'Neden',
     contribLabel: 'Katkım',
@@ -75,7 +76,7 @@ const content = {
 
   en: {
     nav: ['About', 'Skills', 'Projects', 'Experience', 'Contact'],
-    available: 'Open to opportunities',
+    available: 'Currently an Air Ticketing Agent at Akay Tour',
     role: 'Software Developer',
     intro: 'Turning ideas into working digital products.',
     desc: 'A Computer Programming graduate focused on backend development, database management and AI-powered solutions. I enjoy learning, building and solving real-world problems with technology.',
@@ -107,7 +108,7 @@ const content = {
     educationText: 'Studied software development, database management and application development fundamentals.',
     contactLabel: '05 / CONTACT',
     contactTitle: 'Let’s build something together.',
-    contactText: 'Feel free to reach out about opportunities, projects or exchanging ideas about technology.',
+    contactText: 'Feel free to reach out about projects, collaborations or exchanging ideas about technology.',
     email: 'Send an email',
     footer: 'Continuing to turn ideas into products.',
     viewProject: 'Explore project',
@@ -116,7 +117,7 @@ const content = {
     languages: 'Languages',
     turkish: 'Turkish — Native',
     english: 'English — A2 (improving)',
-    location: 'Antalya, Türkiye · Open to remote / hybrid / on-site',
+    location: 'Antalya, Türkiye',
     downloadCv: 'Download my CV',
     whyLabel: 'Why',
     contribLabel: 'My contribution',
@@ -256,7 +257,6 @@ function SocialLinks({ variant }) {
   );
 }
 
-// Stajda kullandığın dil ve veritabanını buraya ekle, örn: 'C#', 'SQL Server'
 const jobStack = ['Amadeus', 'Pegasus', 'THY'];
 
 const internshipStack = ['CRUD', 'Visual Studio Code'];
@@ -365,10 +365,10 @@ function App() {
           <div className="hero-grid"></div>
 
           <div className="hero-content">
-            <div className="eyebrow">
+            <a className="eyebrow" href="#experience">
               <span className="status-dot"></span>
               {t.available}
-            </div>
+            </a>
 
             <p className="hero-kicker">
               UMUT ERDÖN <span>·</span> {t.role.toUpperCase()}
@@ -410,6 +410,7 @@ function App() {
           <div className="hero-orbit">
             <div className="orbit-ring ring-one"></div>
             <div className="orbit-ring ring-two"></div>
+            <div className="orbit-flight" aria-hidden="true"><Plane size={22} /></div>
             <div className="orbit-core">UE<span>.</span></div>
             <div className="orbit-caption">
               DEVELOP<br />
@@ -560,13 +561,18 @@ function App() {
           <h2>{t.experienceTitle}</h2>
 
           <div className="timeline">
-            <article className="timeline-item">
+            <article className="timeline-item timeline-item--current">
               <span className="timeline-dot"></span>
 
               <div>
                 <span className="timeline-date">{t.jobDate}</span>
-                <h3>{t.job}</h3>
-                <span className="timeline-sub">{t.jobDesc}</span>
+                <div className="job-head">
+                  <img className="job-logo" src="/akay-logo.png" alt="Akay Travel Service" />
+                  <div>
+                    <h3>{t.job}</h3>
+                    <span className="timeline-sub">{t.jobDesc}</span>
+                  </div>
+                </div>
                 <p>{t.jobText}</p>
                 <div className="tag-list">
                   {jobStack.map(x => (
