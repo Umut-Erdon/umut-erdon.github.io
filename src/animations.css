@@ -4,7 +4,7 @@
    mevcut transform kurallarınızla çakışmaz. */
 
 :root {
-  --fx-bg: #0a0a0b;                          /* sitenizin arka plan rengi */
+  --fx-bg: #0b0b0d;                          /* sitenizin arka plan rengi */
   --fx-accent: linear-gradient(90deg, #ffffff, #8a8f98);
   --fx-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --fx-progress: 0;

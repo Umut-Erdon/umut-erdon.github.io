@@ -260,13 +260,22 @@
 }
 /* Güncel iş ve uçuş detayı */
 a.eyebrow:hover { border-color: #666; color: #fff; }
-.timeline-item.timeline-item--current { max-width: 760px; margin-bottom: 45px; padding: 24px 26px; border: 1px solid #332527; border-radius: 12px; background: linear-gradient(135deg, #a64b5014, transparent 60%); }
+.timeline-item.timeline-item--current { max-width: 760px; margin-bottom: 45px; padding: 24px 26px; border: 1px solid #352f23; border-radius: 12px; background: linear-gradient(135deg, #c6a56b14, transparent 60%); }
 .timeline-item--current .timeline-dot { top: 28px; }
 .job-head { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
 .job-head h3 { margin: 0 0 4px; }
 .job-logo { width: 76px; flex: none; padding: 4px; background: #fff; border-radius: 10px; }
 .timeline-item .tag-list { margin-top: 16px; }
 .orbit-flight { position: absolute; inset: 0; pointer-events: none; animation: flight 30s linear infinite; }
-.orbit-flight svg { position: absolute; top: -11px; left: calc(50% - 11px); color: #c9787c; transform: rotate(45deg); }
+.orbit-flight svg { position: absolute; top: -11px; left: calc(50% - 11px); color: #e2c995; transform: rotate(45deg); }
 @keyframes flight { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .orbit-flight { animation: none; } }
+
+/* Black & Gold */
+h1, h2, h3, .brand, .orbit-core, .contact-mail { font-family: 'Cormorant Garamond', Georgia, serif; }
+h1, .section h2, .contact-section h2 { letter-spacing: -.015em; }
+h1 em { color: #e2c995; }
+.button-light { background: #c6a56b; color: #0b0b0d; }
+.button-light:hover { background: #e2c995; }
+::selection { background: #c6a56b; color: #0b0b0d; }
+.raven { filter: grayscale(1) sepia(1) saturate(1.4); }

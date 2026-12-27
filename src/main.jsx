@@ -41,9 +41,9 @@ const content = {
     experienceLabel: '04 / DENEYİM & EĞİTİM',
     experienceTitle: 'Öğrenerek ve üreterek ilerliyorum.',
     job: 'Air Ticketing Agent',
-    jobDesc: 'AKAY TOUR · Halen çalışıyorum',
+    jobDesc: 'AKAY TOUR',
     jobText: 'Amadeus, Pegasus ve THY sistemlerini kullanarak uçuş seçeneklerini araştırıyor, yolcuların ihtiyacına uygun rezervasyonları oluşturuyor ve bilet satın alma işlemlerini gerçekleştiriyorum.',
-    jobDate: 'Günümüz',
+    jobDate: '24 Aralık 2026 – Günümüz',
     internship: 'Yazılım Stajyeri',
     internshipDesc: 'İNNOVA YAZILIM · Haziran – Temmuz 2025 · 30 iş günü',
     internshipText: 'Ekip içinde telefon rehberi uygulamasının geliştirilmesinde görev aldım. Veri yönetimi altyapısında kayıt oluşturma, listeleme, güncelleme ve silme (CRUD) işlevlerini uyguladım; Visual Studio Code ile kod yazma, düzenleme ve hata ayıklama süreçlerinde çalıştım. Ekip içi koordinasyon ve teknik bilgi paylaşımıyla kurumsal yazılım iş akışlarını yakından deneyimledim.',
@@ -97,9 +97,9 @@ const content = {
     experienceLabel: '04 / EXPERIENCE & EDUCATION',
     experienceTitle: 'Learning, building and moving forward.',
     job: 'Air Ticketing Agent',
-    jobDesc: 'AKAY TOUR · Current position',
+    jobDesc: 'AKAY TOUR',
     jobText: 'I search flight options using Amadeus and the Pegasus and Turkish Airlines systems, create reservations that match passengers’ needs and complete ticket purchases.',
-    jobDate: 'Present',
+    jobDate: 'December 24, 2026 – Present',
     internship: 'Software Development Intern',
     internshipDesc: 'INNOVA YAZILIM · June – July 2025 · 30 working days',
     internshipText: 'Took part in building a phone book application within a team. Implemented create, read, update and delete (CRUD) functions in the data management layer, and worked on writing, editing and debugging code in Visual Studio Code. Experienced corporate software workflows first-hand through team coordination and technical knowledge sharing.',
@@ -255,6 +255,23 @@ function SocialLinks({ variant }) {
       ))}
     </div>
   );
+}
+
+// İşe başlama tarihi (aylar 0'dan başlar: 11 = Aralık)
+const JOB_START = new Date(2026, 11, 24);
+
+function jobDuration(lang) {
+  const now = new Date();
+  let m = (now.getFullYear() - JOB_START.getFullYear()) * 12 + now.getMonth() - JOB_START.getMonth();
+  if (now.getDate() < JOB_START.getDate()) m -= 1;
+  const tr = lang === 'tr';
+  if (m < 1) return tr ? '1 aydan az' : 'less than a month';
+  const y = Math.floor(m / 12);
+  const r = m % 12;
+  const parts = [];
+  if (y) parts.push(tr ? `${y} yıl` : `${y} ${y > 1 ? 'years' : 'year'}`);
+  if (r) parts.push(tr ? `${r} ay` : `${r} ${r > 1 ? 'months' : 'month'}`);
+  return parts.join(' ');
 }
 
 const jobStack = ['Amadeus', 'Pegasus', 'THY'];
@@ -565,7 +582,7 @@ function App() {
               <span className="timeline-dot"></span>
 
               <div>
-                <span className="timeline-date">{t.jobDate}</span>
+                <span className="timeline-date">{t.jobDate} · {jobDuration(lang)}</span>
                 <div className="job-head">
                   <img className="job-logo" src="/akay-logo.png" alt="Akay Travel Service" />
                   <div>
