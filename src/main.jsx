@@ -384,6 +384,7 @@ function App() {
 
         <section className="hero" id="home">
           <div>
+            <a className="badge" href="#experience"><span></span>{t.available}</a>
             <h1>Umut Erdön</h1>
             <p className="hero-role">{t.role}</p>
             <p className="hero-desc">{t.desc}</p>
@@ -393,21 +394,20 @@ function App() {
               <a className="button" href="/cv-tr.pdf" download="Umut-Erdon-CV.pdf">{t.downloadCv}<Download size={16} /></a>
             </div>
           </div>
-          <figure className="portrait">
-            <img src="/portre-avatar.jpg" alt="Umut Erdön" />
-          </figure>
+          <div className="orbit" aria-hidden="true">
+            <i className="ring r1"></i>
+            <i className="ring r2"></i>
+            <div className="flight"><Plane size={24} /></div>
+            <div className="core"><div>UE<span>.</span></div></div>
+          </div>
         </section>
-
-        <a className="status" href="#experience">
-          <span></span>
-          {t.available}
-        </a>
 
         <section className="section about-section" id="about">
           <div className="section-label">{t.aboutLabel}</div>
 
           <div className="about-layout">
             <div>
+              <img className="about-photo" src="/portre-avatar.jpg" alt="Umut Erdön" loading="lazy" />
               <h2>{t.aboutTitle}</h2>
               <div className="accent-line"></div>
             </div>
@@ -509,44 +509,28 @@ function App() {
 
           <div className="timeline">
             <article className="timeline-item timeline-item--current">
-              
-
+              <div className="mark"><img src="/akay-logo.png" alt="Akay Travel" /></div>
               <div>
                 <span className="timeline-date">{t.jobDate} · {jobDuration(lang)}</span>
-                <img className="job-logo" src="/akay-logo.png" alt="Akay Travel" />
-              </div>
-              <div>
                 <h3>{t.job}</h3>
                 <span className="timeline-sub">{t.jobDesc}</span>
                 <p>{t.jobText}</p>
               </div>
             </article>
-
             <article className="timeline-item">
-              
-
+              <div className="mark">İY</div>
               <div>
                 <span className="timeline-date">2025</span>
-              </div>
-              <div>
                 <h3>{t.internship}</h3>
                 <span className="timeline-sub">{t.internshipDesc}</span>
                 <p>{t.internshipText}</p>
-                <div className="tag-list">
-                  {internshipStack.map(x => (
-                    <span key={x}>{x}</span>
-                  ))}
-                </div>
+                <div className="tag-list">{internshipStack.map(x => <span key={x}>{x}</span>)}</div>
               </div>
             </article>
-
             <article className="timeline-item">
-              
-
+              <div className="mark">ABÜ</div>
               <div>
                 <span className="timeline-date">2024 — 2026</span>
-              </div>
-              <div>
                 <h3>{t.education}</h3>
                 <span className="timeline-sub">{t.educationDesc}</span>
                 <p>{t.educationText}</p>
