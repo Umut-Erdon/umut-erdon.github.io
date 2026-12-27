@@ -39,6 +39,10 @@ const content = {
     projectsText: 'Farklı ihtiyaçlara yönelik geliştirdiğim projelerden bazıları.',
     experienceLabel: '04 / DENEYİM & EĞİTİM',
     experienceTitle: 'Öğrenerek ve üreterek ilerliyorum.',
+    job: 'Air Ticketing Agent',
+    jobDesc: 'AKAY TOUR · Halen çalışıyorum',
+    jobText: 'Amadeus, Pegasus ve THY sistemlerini kullanarak uçuş seçeneklerini araştırıyor, yolcuların ihtiyacına uygun rezervasyonları oluşturuyor ve bilet satın alma işlemlerini gerçekleştiriyorum.',
+    jobDate: 'Günümüz',
     internship: 'Yazılım Stajyeri',
     internshipDesc: 'İNNOVA YAZILIM · Haziran – Temmuz 2025 · 30 iş günü',
     internshipText: 'Ekip içinde telefon rehberi uygulamasının geliştirilmesinde görev aldım. Veri yönetimi altyapısında kayıt oluşturma, listeleme, güncelleme ve silme (CRUD) işlevlerini uyguladım; Visual Studio Code ile kod yazma, düzenleme ve hata ayıklama süreçlerinde çalıştım. Ekip içi koordinasyon ve teknik bilgi paylaşımıyla kurumsal yazılım iş akışlarını yakından deneyimledim.',
@@ -91,6 +95,10 @@ const content = {
     projectsText: 'A selection of projects built for different needs.',
     experienceLabel: '04 / EXPERIENCE & EDUCATION',
     experienceTitle: 'Learning, building and moving forward.',
+    job: 'Air Ticketing Agent',
+    jobDesc: 'AKAY TOUR · Current position',
+    jobText: 'I search flight options using Amadeus and the Pegasus and Turkish Airlines systems, create reservations that match passengers’ needs and complete ticket purchases.',
+    jobDate: 'Present',
     internship: 'Software Development Intern',
     internshipDesc: 'INNOVA YAZILIM · June – July 2025 · 30 working days',
     internshipText: 'Took part in building a phone book application within a team. Implemented create, read, update and delete (CRUD) functions in the data management layer, and worked on writing, editing and debugging code in Visual Studio Code. Experienced corporate software workflows first-hand through team coordination and technical knowledge sharing.',
@@ -249,6 +257,8 @@ function SocialLinks({ variant }) {
 }
 
 // Stajda kullandığın dil ve veritabanını buraya ekle, örn: 'C#', 'SQL Server'
+const jobStack = ['Amadeus', 'Pegasus', 'THY'];
+
 const internshipStack = ['CRUD', 'Visual Studio Code'];
 
 const learning = [
@@ -550,6 +560,22 @@ function App() {
           <h2>{t.experienceTitle}</h2>
 
           <div className="timeline">
+            <article className="timeline-item">
+              <span className="timeline-dot"></span>
+
+              <div>
+                <span className="timeline-date">{t.jobDate}</span>
+                <h3>{t.job}</h3>
+                <span className="timeline-sub">{t.jobDesc}</span>
+                <p>{t.jobText}</p>
+                <div className="tag-list">
+                  {jobStack.map(x => (
+                    <span key={x}>{x}</span>
+                  ))}
+                </div>
+              </div>
+            </article>
+
             <article className="timeline-item">
               <span className="timeline-dot"></span>
 
