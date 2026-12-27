@@ -18,9 +18,9 @@ const content = {
   tr: {
     nav: ['Hakkımda', 'Yetkinlikler', 'Projeler', 'Deneyim', 'İletişim'],
     available: 'Akay Travel’da Air Ticketing Agent olarak çalışıyorum',
-    role: 'Yazılım Geliştirici | Teknoloji Meraklısı',
+    role: 'Yazılım Geliştirici | Girişimci Zihin, Üretken Bakış Açısı',
     intro: 'Fikirleri çalışan dijital ürünlere dönüştürüyorum.',
-    desc: 'Yazılım geliştirme, backend teknolojileri, veritabanları ve yapay zekâ ile ilgilenen bir Bilgisayar Programcılığı mezunuyum. Hedefim faydalı, ölçeklenebilir ve anlamlı dijital çözümler üretmek.',
+    desc: 'Büyük düşünmeyi, yeni fikirler keşfetmeyi ve gördüğüm fırsatları gerçeğe dönüştürmeyi seviyorum. Teknoloji benim için yalnızca bir araç değil, yeni şeyler inşa etmenin bir yolu. Öğrenmekten, denemekten ve kendi fikirlerimin peşinden gitmekten vazgeçmeyen; her zaman daha iyisini hedefleyen biriyim.',
     work: 'Projelerimi keşfet',
     contact: 'İletişime geç',
     aboutLabel: 'HAKKIMDA',
@@ -74,9 +74,9 @@ const content = {
   en: {
     nav: ['About', 'Skills', 'Projects', 'Experience', 'Contact'],
     available: 'Currently an Air Ticketing Agent at Akay Travel',
-    role: 'Software Developer | Technology Enthusiast',
+    role: 'Software Developer | Entrepreneurial Mind, Creative Outlook',
     intro: 'Turning ideas into working digital products.',
-    desc: 'I am a Computer Programming graduate interested in software development, backend technologies, databases and artificial intelligence. My goal is to build useful, scalable and meaningful digital solutions.',
+    desc: 'I like to think big, explore new ideas and turn the opportunities I see into reality. For me, technology is not just a tool but a way to build new things. I keep learning, experimenting and pursuing my own ideas, always aiming for better.',
     work: 'Explore projects',
     contact: 'Get in touch',
     aboutLabel: 'ABOUT',
@@ -209,7 +209,7 @@ const projects = [
     img: '/proje-calisanin-nabzi.webp',
     descTr: 'Yaklaşık 6.000 otel çalışanının yanıtına dayanan, SMS doğrulamalı geri bildirim ve analiz sistemi.',
     descEn: 'An employee feedback and analysis system based on about 6,000 hotel employee responses, with SMS authentication.',
-    stack: []
+    stack: ['Python', 'Flask', 'MySQL', 'SQLAlchemy', 'SMS doğrulama']
   },
   {
     no: '07', name: 'SinematiX Otomasyonu', type: 'Windows desktop automation',
